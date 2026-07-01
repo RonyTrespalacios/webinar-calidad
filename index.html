@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Webinar — Auditoría y Control de Calidad Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/variables.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/accordion.css">
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-brand">
+    <div class="logo-tag">// Guía de Laboratorio</div>
+    <h2>Auditoría y Control de Calidad Digital</h2>
+  </div>
+  <ul class="sidebar-nav">
+    <li><a href="#inicio" class="active"><span class="step-dot">★</span>Introducción</a></li>
+    <li><a href="#problema"><span class="step-dot">0</span>Historia de Usuario</a></li>
+    <li><a href="#tdd-teoria"><span class="step-dot">T</span>¿Qué es TDD?</a></li>
+    <li><a href="#entorno"><span class="step-dot">1</span>Configurar Entorno</a></li>
+    <li><a href="#proyecto"><span class="step-dot">2</span>Crear el Proyecto</a></li>
+    <li><a href="#tdd"><span class="step-dot">3</span>TDD en Práctica</a></li>
+    <li><a href="#git"><span class="step-dot">4</span>Control de Versiones</a></li>
+    <li><a href="#sonar"><span class="step-dot">5</span>SonarQube Cloud</a></li>
+    <li><a href="#resultados"><span class="step-dot">✓</span>Ver Resultados</a></li>
+  </ul>
+  <div class="sidebar-time">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+    Duración total: <span>~60 min</span>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+<div class="main-accordion">
+
+  <!-- ① INTRODUCCIÓN -->
+  <div class="main-acc-item open" id="mai-inicio">
+    <button class="main-acc-hdr" onclick="toggleMainAcc('mai-inicio')">
+      <div class="main-acc-hd">
+        <div class="step-number green">★</div>
+        <div>
+          <div class="main-acc-title">Introducción</div>
+          <div class="main-acc-sub">Auditoría y Control de Calidad Digital · Práctica guiada</div>
+        </div>
+      </div>
+      <svg class="main-acc-arrow" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="main-acc-body"><div class="main-acc-inner">
+
+  <section class="hero" id="inicio">
+    <div class="hero-eyebrow">Webinar · Práctica Guiada</div>
+    <h1>Auditoría y <em>Control de Calidad</em> Digital</h1>
+    <p class="hero-desc">
+      Implementa control de versiones vinculado a SonarQube para automatizar la detección de errores y la auditoría técnica de software. Cada paso está documentado con los comandos y archivos necesarios para que puedas construir la solución de forma guiada y comprensible.
+    </p>
+    <div class="hero-tags">
+      <span class="tag tag-green">TDD · Python</span>
+      <span class="tag tag-blue">Git · GitLab</span>
+      <span class="tag tag-amber">SonarQube Cloud</span>
+      <span class="tag tag-green">Nube o Local · Flexible</span>
+    </div>
+    <div class="hero-meta">
+      <div class="meta-item">
+        <span class="meta-label">Herramientas</span>
+        <span class="meta-value">Python · pytest · Git · SonarCloud</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Entorno</span>
+        <span class="meta-value">☁️ Nube o 💻 Local (Windows)</span>
+      </div>
+    </div>
+  </section>
+
+    </div></div></div><!-- /mai-inicio -->
+
+  <!-- ② HISTORIA DE USUARIO -->
+  <div class="main-acc-item" id="mai-problema">
+    <button class="main-acc-hdr" onclick="toggleMainAcc('mai-problema')">
+      <div class="main-acc-hd">
+        <div class="step-number blue">00</div>
+        <div>
+          <div class="main-acc-title">Historia de Usuario: El Problema a Resolver</div>
+          <div class="main-acc-sub">Contexto del negocio y criterios de aceptación &nbsp;·&nbsp; ⏱ ~5 min</div>
+        </div>
+      </div>
+      <svg class="main-acc-arrow" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="main-acc-body"><div class="main-acc-inner">
+
+  <section class="step" id="problema">
+    <div class="step-header">
+      <div class="step-number blue">00</div>
+      <div class="step-header-text">
+        <h2>Historia de Usuario: El Problema a Resolver</h2>
+        <p>Contexto del negocio y criterios de aceptación — como ocurre en la industria.</p>
+        <span class="step-time">⏱ ~5 minutos lectura</span>
+      </div>
+    </div>
+
+    <div class="callout info">
+      <span class="callout-icon">📋</span>
+      <span>En el desarrollo de software profesional, antes de escribir una sola línea de código se define <strong>qué problema se resuelve</strong>, <strong>para quién</strong> y <strong>cuándo se considera resuelto</strong>. A continuación encontrarás la historia de usuario que guiará todo el laboratorio.</span>
+    </div>
+
+    <div style="background: var(--surface2); border: 1px solid rgba(0,151,255,0.25); border-radius: 14px; padding: 1.75rem 2rem; margin: 1.5rem 0;">
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:1rem;">
+        <span style="font-family:var(--font-code); font-size:11px; color:var(--blue); text-transform:uppercase; letter-spacing:0.15em; border:1px solid rgba(0,151,255,0.3); padding:3px 12px; border-radius:100px;">Historia de Usuario</span>
+        <span style="font-family:var(--font-code); font-size:11px; color:var(--muted)">US-001 · Sprint 1</span>
+      </div>
+      <p style="font-size:16px; color:var(--text); line-height:1.8; margin-bottom:0;">
+        <strong style="color:#fff;">Como</strong> administrador de una plataforma de servicios en línea,<br>
+        <strong style="color:#fff;">quiero</strong> que el sistema valide las contraseñas de los usuarios en el momento del registro,<br>
+        <strong style="color:#fff;">para que</strong> solo se acepten contraseñas que cumplan estándares mínimos de seguridad y se reduzca el riesgo de accesos no autorizados por contraseñas débiles.
+      </p>
+    </div>
+
+    <h3>Reglas de negocio (Requisitos Funcionales)</h3>
+    <p>El equipo de seguridad ha definido las siguientes políticas para contraseñas válidas:</p>
+
+    <div class="grid-2" style="margin:1.25rem 0;">
+      <div class="info-card" style="border-color:rgba(255,95,109,0.2)">
+        <h4 style="color:var(--red)">R1 · Longitud mínima</h4>
+        <p>La contraseña debe tener <strong style="color:var(--text)">al menos 8 caracteres</strong>. Contraseñas más cortas serán rechazadas automáticamente.</p>
+      </div>
+      <div class="info-card" style="border-color:rgba(0,229,160,0.2)">
+        <h4 style="color:var(--accent)">R2 · Al menos un número</h4>
+        <p>La contraseña debe contener <strong style="color:var(--text)">al menos un dígito numérico</strong> (0–9) para aumentar su entropía.</p>
+      </div>
+      <div class="info-card" style="border-color:rgba(255,179,71,0.2)">
+        <h4 style="color:var(--accent3)">R3 · No solo números</h4>
+        <p>Una secuencia de solo números (ej. <code>12345678</code>) no se considera segura y debe ser <strong style="color:var(--text)">rechazada</strong>.</p>
+      </div>
+      <div class="info-card" style="border-color:rgba(0,151,255,0.2)">
+        <h4 style="color:var(--blue)">R4 · Al menos una letra</h4>
+        <p>La contraseña debe contener caracteres alfabéticos para que la combinación letra+número sea efectiva.</p>
+      </div>
+    </div>
+
+    <h3>Criterios de Aceptación</h3>
+    <p>La historia de usuario se considera <strong>completada</strong> cuando se cumplan todos los siguientes criterios, verificados mediante pruebas automatizadas:</p>
+
+    <div style="border:1px solid var(--border2); border-radius:12px; overflow:hidden; margin:1rem 0;">
+      <div style="background:rgba(255,255,255,0.03); padding:10px 16px; border-bottom:1px solid var(--border); font-family:var(--font-code); font-size:12px; color:var(--muted); display:flex; justify-content:space-between;">
+        <span>Criterios de Aceptación — US-001</span>
+        <span style="color:var(--accent)">6 criterios · todos obligatorios</span>
+      </div>
+      <div style="padding:1rem 1.5rem;">
+        <table style="width:100%; border-collapse:collapse; font-size:14px;">
+          <thead>
+            <tr style="border-bottom:1px solid var(--border);">
+              <th style="text-align:left; padding:8px 0; color:var(--muted); font-weight:500; font-family:var(--font-code); font-size:11px; text-transform:uppercase; letter-spacing:0.1em;">CA#</th>
+              <th style="text-align:left; padding:8px 12px; color:var(--muted); font-weight:500; font-family:var(--font-code); font-size:11px; text-transform:uppercase; letter-spacing:0.1em;">Dado que…</th>
+              <th style="text-align:left; padding:8px 12px; color:var(--muted); font-weight:500; font-family:var(--font-code); font-size:11px; text-transform:uppercase; letter-spacing:0.1em;">Resultado esperado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:10px 0; font-family:var(--font-code); font-size:12px; color:var(--red);">CA-01</td>
+              <td style="padding:10px 12px; color:var(--muted);">La contraseña tiene menos de 8 caracteres (<code>"hola"</code>)</td>
+              <td style="padding:10px 12px; color:var(--accent);">→ <strong>Rechazada</strong> (False)</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:10px 0; font-family:var(--font-code); font-size:12px; color:var(--red);">CA-02</td>
+              <td style="padding:10px 12px; color:var(--muted);">La contraseña tiene exactamente 8 letras sin números (<code>"abcdefgh"</code>)</td>
+              <td style="padding:10px 12px; color:var(--accent);">→ <strong>Rechazada</strong> (False)</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:10px 0; font-family:var(--font-code); font-size:12px; color:var(--red);">CA-03</td>
+              <td style="padding:10px 12px; color:var(--muted);">La contraseña es larga pero no contiene ningún número (<code>"contrasenasinnum"</code>)</td>
+              <td style="padding:10px 12px; color:var(--accent);">→ <strong>Rechazada</strong> (False)</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:10px 0; font-family:var(--font-code); font-size:12px; color:var(--accent);">CA-04</td>
+              <td style="padding:10px 12px; color:var(--muted);">La contraseña tiene 8+ caracteres y contiene al menos un número (<code>"segura12"</code>)</td>
+              <td style="padding:10px 12px; color:var(--accent);">→ <strong>Aceptada</strong> (True)</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:10px 0; font-family:var(--font-code); font-size:12px; color:var(--red);">CA-05</td>
+              <td style="padding:10px 12px; color:var(--muted);">La contraseña es solo dígitos (<code>"12345678"</code>)</td>
+              <td style="padding:10px 12px; color:var(--accent);">→ <strong>Rechazada</strong> (False)</td>
+            </tr>
+            <tr>
+              <td style="padding:10px 0; font-family:var(--font-code); font-size:12px; color:var(--accent);">CA-06</td>
+              <td style="padding:10px 12px; color:var(--muted);">La contraseña es robusta: letras, número y símbolo (<code>"MiClave2024!"</code>)</td>
+              <td style="padding:10px 12px; color:var(--accent);">→ <strong>Aceptada</strong> (True)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="callout tip">
+      <span class="callout-icon">★</span>
+      <span><strong>Conexión con TDD:</strong> Cada criterio de aceptación se convierte directamente en una función de prueba. Esta es la esencia del desarrollo guiado por pruebas: los requisitos del negocio se traducen en pruebas ejecutables antes de escribir el código de producción.</span>
+    </div>
+  </section>
+
+    </div></div></div><!-- /mai-problema -->
+
+  <!-- ③ QUÉ ES TDD -->
+  <div class="main-acc-item" id="mai-tddteoria">
+    <button class="main-acc-hdr" onclick="toggleMainAcc('mai-tddteoria')">
+      <div class="main-acc-hd">
+        <div class="step-number red">T</div>
+        <div>
+          <div class="main-acc-title">¿Qué es TDD? — Test-Driven Development</div>
+          <div class="main-acc-sub">Ciclo Red → Green → Refactor, ventajas y desventajas &nbsp;·&nbsp; ⏱ ~8 min</div>
+        </div>
+      </div>
+      <svg class="main-acc-arrow" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="main-acc-body"><div class="main-acc-inner">
+
+  <section class="step" id="tdd-teoria">
+    <div class="step-header">
+      <div class="step-number red">T</div>
+      <div class="step-header-text">
+        <h2>¿Qué es TDD? — Test-Driven Development</h2>
+        <p>Fundamentos del desarrollo guiado por pruebas: ciclo, ventajas y desventajas.</p>
+        <span class="step-time">⏱ ~8 minutos</span>
+      </div>
+    </div>
+
+    <p>TDD es una disciplina de desarrollo de software donde <strong>las pruebas se escriben antes que el código de producción</strong>. No es simplemente "hacer pruebas" — es una forma de diseño que guía la arquitectura del software a través de ciclos cortos y deliberados.</p>
+
+    <h3>El Ciclo Red → Green → Refactor</h3>
+
+    <!-- Diagrama visual TDD -->
+    <div style="display:flex; flex-direction:column; align-items:center; margin:2rem 0; gap:0;">
+      <!-- Círculo exterior -->
+      <div style="position:relative; width:340px; height:340px;">
+        <!-- Fondo circular -->
+        <svg viewBox="0 0 340 340" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0;width:100%;height:100%; overflow:visible;">
+          <defs>
+            <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 Z" fill="#ff5f6d" opacity="0.95"/>
+            </marker>
+            <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 Z" fill="#00e5a0" opacity="0.95"/>
+            </marker>
+            <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 Z" fill="#0097ff" opacity="0.95"/>
+            </marker>
+          </defs>
+          <circle cx="170" cy="170" r="160" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="2"/>
+          <!-- Arco RED -->
+          <path d="M170 10 A160 160 0 0 1 308.5 250" fill="none" stroke="#ff5f6d" stroke-width="3.5" stroke-dasharray="8 4" opacity="0.75" marker-end="url(#arrow-red)"/>
+          <!-- Arco GREEN -->
+          <path d="M308.5 250 A160 160 0 0 1 31.5 250" fill="none" stroke="#00e5a0" stroke-width="3.5" stroke-dasharray="8 4" opacity="0.75" marker-end="url(#arrow-green)"/>
+          <!-- Arco BLUE -->
+          <path d="M31.5 250 A160 160 0 0 1 170 10" fill="none" stroke="#0097ff" stroke-width="3.5" stroke-dasharray="8 4" opacity="0.75" marker-end="url(#arrow-blue)"/>
+        </svg>
+
+        <!-- Nodo RED -->
+        <div style="position:absolute; top:90px; left:308.5px; width:80px; height:80px; transform:translate(-50%,-50%); text-align:center; z-index:2;">
+          <div style="width:80px; height:80px; border-radius:50%; background:transparent; border:2px solid rgba(255,95,109,0.5); display:flex; flex-direction:column; align-items:center; justify-content:center;">
+            <span style="font-family:var(--font-code); font-size:11px; color:#fff; font-weight:700;">RED</span>
+          </div>
+          <p style="position:absolute; top:86px; left:50%; transform:translateX(-50%); width:120px; font-size:11px; color:#fff; font-weight:700; margin:0; line-height:1.4; z-index:3;">Escribe la prueba. Falla.</p>
+        </div>
+
+        <!-- Nodo GREEN -->
+        <div style="position:absolute; top:330px; left:170px; width:80px; height:80px; transform:translate(-50%,-50%); text-align:center; z-index:2;">
+          <div style="width:80px; height:80px; border-radius:50%; background:transparent; border:2px solid rgba(0,229,160,0.5); display:flex; flex-direction:column; align-items:center; justify-content:center;">
+            <span style="font-family:var(--font-code); font-size:11px; color:#fff; font-weight:700;">GREEN</span>
+          </div>
+          <p style="position:absolute; bottom:92px; left:50%; transform:translateX(-50%); width:120px; font-size:11px; color:#fff; font-weight:700; margin:0; line-height:1.4; z-index:3;">Escribe lo mínimo. Pasa.</p>
+        </div>
+
+        <!-- Nodo BLUE/REFACTOR -->
+        <div style="position:absolute; top:90px; left:31.5px; width:80px; height:80px; transform:translate(-50%,-50%); text-align:center; z-index:2;">
+          <div style="width:80px; height:80px; border-radius:50%; background:transparent; border:2px solid rgba(0,151,255,0.5); display:flex; flex-direction:column; align-items:center; justify-content:center;">
+            <span style="font-family:var(--font-code); font-size:11px; color:#fff; font-weight:700;">REFACTOR</span>
+          </div>
+          <p style="position:absolute; top:86px; left:50%; transform:translateX(-50%); width:120px; font-size:11px; color:#fff; font-weight:700; margin:0; line-height:1.4; z-index:3;">Mejora el código. Sin romper nada.</p>
+        </div>
+
+        <!-- Centro -->
+        <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center; z-index:3;">
+          <div style="font-family:var(--font-code); font-size:11px; color:#fff; font-weight:700; letter-spacing:0.1em;">TDD</div>
+          <div style="font-size:10px; color:#fff; font-weight:700; margin-top:2px;">ciclo continuo</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Descripción paso a paso -->
+    <div class="grid-2" style="margin:1.5rem 0;">
+      <div class="info-card" style="border-color:rgba(255,95,109,0.3); border-left:3px solid #ff5f6d;">
+        <h4 style="color:#ff5f6d;">🔴 1. RED — Prueba que falla</h4>
+        <p>Escribes una prueba para una funcionalidad que <strong style="color:var(--text)">aún no existe</strong>. La prueba falla porque el código de producción no está escrito. Este paso confirma que la prueba sí detecta ausencias.</p>
+      </div>
+      <div class="info-card" style="border-color:rgba(0,229,160,0.3); border-left:3px solid #00e5a0;">
+        <h4 style="color:#00e5a0;">🟢 2. GREEN — Código mínimo</h4>
+        <p>Escribes el <strong style="color:var(--text)">código mínimo necesario</strong> para que la prueba pase. No te preocupes por elegancia ni eficiencia todavía. El objetivo es solo: prueba en verde.</p>
+      </div>
+      <div class="info-card" style="border-color:rgba(0,151,255,0.3); border-left:3px solid #0097ff;">
+        <h4 style="color:#0097ff;">🔵 3. REFACTOR — Mejorar</h4>
+        <p>Con la prueba en verde (y como red de seguridad), <strong style="color:var(--text)">mejoras el código</strong>: eliminas duplicación, mejoras nombres, optimizas lógica. Las pruebas deben seguir pasando.</p>
+      </div>
+      <div class="info-card" style="border-color:rgba(255,255,255,0.1);">
+        <h4 style="color:var(--accent3);">🔁 Repetir</h4>
+        <p>Cada nueva funcionalidad inicia un nuevo ciclo. El proceso es <strong style="color:var(--text)">incremental</strong>: el software crece de forma controlada, con cada pieza respaldada por una prueba.</p>
+      </div>
+    </div>
+
+    <h3>Ventajas del TDD</h3>
+    <div style="display:flex; flex-direction:column; gap:10px; margin:1rem 0;">
+      <div style="display:flex; gap:12px; align-items:flex-start; background:rgba(0,229,160,0.05); border:1px solid rgba(0,229,160,0.15); border-radius:10px; padding:12px 16px;">
+        <span style="color:var(--accent); font-size:18px; flex-shrink:0; margin-top:2px;">✓</span>
+        <div><strong style="color:#fff;">Diseño orientado al uso real</strong><br><span style="color:var(--muted); font-size:14px;">Al escribir la prueba primero, piensas como consumidor de tu propio código, lo que produce APIs más limpias y cohesivas.</span></div>
+      </div>
+      <div style="display:flex; gap:12px; align-items:flex-start; background:rgba(0,229,160,0.05); border:1px solid rgba(0,229,160,0.15); border-radius:10px; padding:12px 16px;">
+        <span style="color:var(--accent); font-size:18px; flex-shrink:0; margin-top:2px;">✓</span>
+        <div><strong style="color:#fff;">Red de seguridad ante cambios</strong><br><span style="color:var(--muted); font-size:14px;">El conjunto de pruebas detecta regresiones inmediatamente cuando se modifica código existente.</span></div>
+      </div>
+      <div style="display:flex; gap:12px; align-items:flex-start; background:rgba(0,229,160,0.05); border:1px solid rgba(0,229,160,0.15); border-radius:10px; padding:12px 16px;">
+        <span style="color:var(--accent); font-size:18px; flex-shrink:0; margin-top:2px;">✓</span>
+        <div><strong style="color:#fff;">Documentación viva</strong><br><span style="color:var(--muted); font-size:14px;">Las pruebas describen el comportamiento esperado del sistema en lenguaje ejecutable, siempre sincronizado con el código.</span></div>
+      </div>
+      <div style="display:flex; gap:12px; align-items:flex-start; background:rgba(0,229,160,0.05); border:1px solid rgba(0,229,160,0.15); border-radius:10px; padding:12px 16px;">
+        <span style="color:var(--accent); font-size:18px; flex-shrink:0; margin-top:2px;">✓</span>
+        <div><strong style="color:#fff;">Mayor confianza para el equipo</strong><br><span style="color:var(--muted); font-size:14px;">Los desarrolladores pueden refactorizar sin miedo, sabiendo que cualquier ruptura será detectada de inmediato.</span></div>
+      </div>
+    </div>
+
+    <h3>Desventajas y consideraciones</h3>
+    <div style="display:flex; flex-direction:column; gap:10px; margin:1rem 0;">
+      <div style="display:flex; gap:12px; align-items:flex-start; background:rgba(255,95,109,0.05); border:1px solid rgba(255,95,109,0.15); border-radius:10px; padding:12px 16px;">
+        <span style="color:var(--red); font-size:18px; flex-shrink:0; margin-top:2px;">△</span>
+        <div><strong style="color:#fff;">Curva de aprendizaje inicial</strong><br><span style="color:var(--muted); font-size:14px;">Requiere práctica para pensar en términos de pruebas antes de implementación. El primer ciclo suele ser más lento.</span></div>
+      </div>
+      <div style="display:flex; gap:12px; align-items:flex-start; background:rgba(255,95,109,0.05); border:1px solid rgba(255,95,109,0.15); border-radius:10px; padding:12px 16px;">
+        <span style="color:var(--red); font-size:18px; flex-shrink:0; margin-top:2px;">△</span>
+        <div><strong style="color:#fff;">No reemplaza todos los tipos de pruebas</strong><br><span style="color:var(--muted); font-size:14px;">TDD cubre principalmente pruebas unitarias. Aún se necesitan pruebas de integración, de rendimiento y de experiencia de usuario.</span></div>
+      </div>
+      <div style="display:flex; gap:12px; align-items:flex-start; background:rgba(255,95,109,0.05); border:1px solid rgba(255,95,109,0.15); border-radius:10px; padding:12px 16px;">
+        <span style="color:var(--red); font-size:18px; flex-shrink:0; margin-top:2px;">△</span>
+        <div><strong style="color:#fff;">Puede ser difícil en sistemas legacy</strong><br><span style="color:var(--muted); font-size:14px;">Aplicar TDD sobre código preexistente y sin estructura testeable puede requerir refactorizaciones previas costosas.</span></div>
+      </div>
+    </div>
+
+    <div class="callout info">
+      <span class="callout-icon">ℹ</span>
+      <span>En la industria, TDD se combina frecuentemente con metodologías ágiles (Scrum, Kanban) y prácticas de Integración Continua (CI/CD). SonarCloud, que usaremos más adelante, es la capa que garantiza que la calidad definida por las pruebas se mantenga en cada entrega al repositorio.</span>
+    </div>
+  </section>
+
+    </div></div></div><!-- /mai-tddteoria -->
+
+  <!-- ④ CONFIGURAR ENTORNO -->
+  <div class="main-acc-item" id="mai-entorno">
+    <button class="main-acc-hdr" onclick="toggleMainAcc('mai-entorno')">
+      <div class="main-acc-hd">
+        <div class="step-number green">01</div>
+        <div>
+          <div class="main-acc-title">Configurar el Entorno</div>
+          <div class="main-acc-sub">Elige: ☁️ Nube (KillerCoda) o 💻 Local (Windows) &nbsp;·&nbsp; ⏱ ~5 min</div>
+        </div>
+      </div>
+      <svg class="main-acc-arrow" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="main-acc-body"><div class="main-acc-inner">
+
+  <div id="entorno">
+    <div class="step-header" style="margin-bottom:1.5rem;">
+      <div class="step-number green">01</div>
+      <div class="step-header-text">
+        <h2>Configurar el Entorno</h2>
+        <p>Elige si trabajarás en la nube (sin instalaciones) o de forma local en Windows.</p>
+        <span class="step-time">⏱ ~5 minutos</span>
+      </div>
+    </div>
+
+    <!-- Accordion entorno -->
+    <div class="accordion" id="acc-entorno">
+
+      <!-- Opción 1: Nube (KillerCoda) -->
+      <div class="acc-item" id="acc-cloud">
+        <button class="acc-header" onclick="toggleAcc('acc-cloud')">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <span style="font-size:22px;">☁️</span>
+            <div>
+              <div style="font-weight:700; color:#fff; font-size:15px;">Opción A — Entorno en la Nube (KillerCoda)</div>
+              <div style="font-size:13px; color:var(--muted); margin-top:2px;">Sin instalaciones · Terminal Ubuntu en el navegador · Recomendado si no tienes Python instalado</div>
+            </div>
+          </div>
+          <svg class="acc-arrow" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="acc-body">
+          <div class="kc-banner" style="margin-bottom:1.5rem;">
+            <div class="kc-icon">☁️</div>
+            <div>
+              <h3>KillerCoda — Ubuntu en el navegador</h3>
+              <p>KillerCoda ofrece un entorno Ubuntu completamente gratuito sin necesidad de instalar nada. Tendrás una terminal lista en segundos con Python y Git ya disponibles.</p>
+              <a href="https://killercoda.com/playgrounds/scenario/ubuntu" target="_blank" class="kc-btn">
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                Abrir Ubuntu Playground en KillerCoda
+              </a>
+            </div>
+          </div>
+          <p>Una vez que tengas el terminal de KillerCoda abierto, ejecuta los siguientes comandos:</p>
+          <h3 style="margin-top:1.25rem;">Actualizar el sistema e instalar dependencias</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-filename"><span class="file-dot blue"></span>Terminal KillerCoda</span>
+              <button class="copy-btn" onclick="copyCode(this)">
+                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copiar
+              </button>
+            </div>
+            <div class="code-body">
+              <pre>sudo apt-get update -y && sudo apt-get install -y python3 python3-pip git</pre>
+            </div>
+          </div>
+          <h3>Crear entorno virtual de python</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-filename"><span class="file-dot blue"></span>Terminal</span>
+              <button class="copy-btn" onclick="copyCode(this)">
+                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copiar
+              </button>
+            </div>
+            <div class="code-body">
+              <pre>python3 -m venv mi_entorno</pre>
+            </div>
+          </div>
+          <h3>Activar entorno virtual de python</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-filename"><span class="file-dot blue"></span>Terminal</span>
+              <button class="copy-btn" onclick="copyCode(this)">
+                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copiar
+              </button>
+            </div>
+            <div class="code-body">
+              <pre>source mi_entorno/bin/activate</pre>
+            </div>
+          </div>
+          <h3>Instalar librerias pytest y coverage</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-filename"><span class="file-dot blue"></span>Terminal</span>
+              <button class="copy-btn" onclick="copyCode(this)">
+                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copiar
+              </button>
+            </div>
+            <div class="code-body">
+              <pre>pip3 install pytest pytest-cov</pre>
+            </div>
+          </div>
+          <h3>Verificar instalación</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-filename"><span class="file-dot blue"></span>Terminal</span>
+              <button class="copy-btn" onclick="copyCode(this)">
+                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copiar
+              </button>
+            </div>
+            <div class="code-body">
+              <pre>python3 --version && pytest --version && git --version</pre>
+            </div>
+          </div>
+          <div class="callout tip">
+            <span class="callout-icon">✓</span>
+            <span>Si ves las versiones de Python, pytest y git, el entorno está listo. Continúa al siguiente paso.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Opción 2: Local Windows -->
+      <div class="acc-item" id="acc-local">
+        <button class="acc-header" onclick="toggleAcc('acc-local')">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <span style="font-size:22px;">💻</span>
+            <div>
+              <div style="font-weight:700; color:#fff; font-size:15px;">Opción B — Entorno Local en Windows</div>
+              <div style="font-size:13px; color:var(--muted); margin-top:2px;">Instala Python en tu PC · Trabaja sin conexión · Recomendado si prefieres desarrollo local</div>
+            </div>
+          </div>
+          <svg class="acc-arrow" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="acc-body">
+          <div class="callout warn">
+            <span class="callout-icon">!</span>
+            <span>Los comandos de esta sección son para <strong>Windows (PowerShell o CMD)</strong>. Si usas la Opción A (KillerCoda), omite esta sección.</span>
+          </div>
+
+          <h3>Paso 1 — Instalar Python en Windows</h3>
+          <ol style="margin-left:1.5rem; color:var(--muted); font-size:15px; line-height:2.4;">
+            <li>Ve a <a href="https://www.python.org/downloads/windows/" target="_blank" style="color:var(--blue)">python.org/downloads/windows</a> y descarga la última versión estable (Python 3.11 o superior).</li>
+            <li>Ejecuta el instalador. <strong style="color:var(--text)">Importante:</strong> marca la casilla <code>Add Python to PATH</code> antes de hacer clic en "Install Now".</li>
+            <li>Finalizada la instalación, abre <strong style="color:var(--text)">PowerShell</strong> (busca "PowerShell" en el menú Inicio).</li>
+          </ol>
+
+          <h3>Paso 2 — Verificar Python</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-filename"><span class="file-dot blue"></span>PowerShell</span>
+              <button class="copy-btn" onclick="copyCode(this)">
+                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copiar
+              </button>
+            </div>
+            <div class="code-body">
+              <pre>python --version
+pip --version</pre>
+            </div>
+          </div>
+          <p>Deberías ver algo como <code>Python 3.11.x</code> y <code>pip 23.x</code>. Si aparece un error, asegúrate de que Python esté en el PATH del sistema.</p>
+
+          <h3>Paso 3 — Instalar pytest y cobertura</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-filename"><span class="file-dot blue"></span>PowerShell</span>
+              <button class="copy-btn" onclick="copyCode(this)">
+                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copiar
+              </button>
+            </div>
+            <div class="code-body">
+              <pre>pip install pytest pytest-cov</pre>
+            </div>
+          </div>
+
+          <h3>Paso 4 — Instalar Git en Windows</h3>
+          <ol style="margin-left:1.5rem; color:var(--muted); font-size:15px; line-height:2.4;">
+            <li>Descarga el instalador desde <a href="https://git-scm.com/download/win" target="_blank" style="color:var(--blue)">git-scm.com/download/win</a>.</li>
+            <li>Ejecuta el instalador con las opciones predeterminadas.</li>
+            <li>Una vez instalado, cierra y vuelve a abrir PowerShell.</li>
+          </ol>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-filename"><span class="file-dot blue"></span>PowerShell — verificar Git</span>
+              <button class="copy-btn" onclick="copyCode(this)">
+                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copiar
+              </button>
+            </div>
+            <div class="code-body">
+              <pre>git --version</pre>
+            </div>
+          </div>
+
+          <h3>Paso 5 — Comandos equivalentes en Windows</h3>
+          <p>En Windows, algunos comandos de terminal difieren. Aquí la equivalencia:</p>
+          <div style="border:1px solid var(--border2); border-radius:12px; overflow:hidden; margin:1rem 0;">
+            <div style="background:rgba(255,255,255,0.03); padding:10px 16px; border-bottom:1px solid var(--border); font-family:var(--font-code); font-size:12px; color:var(--muted);">Equivalencia de comandos Linux → Windows</div>
+            <table style="width:100%; border-collapse:collapse; font-size:13.5px;">
+              <thead>
+                <tr style="border-bottom:1px solid var(--border);">
+                  <th style="text-align:left; padding:10px 16px; color:var(--muted); font-weight:500; font-family:var(--font-code); font-size:11px;">Linux / KillerCoda</th>
+                  <th style="text-align:left; padding:10px 16px; color:var(--muted); font-weight:500; font-family:var(--font-code); font-size:11px;">Windows PowerShell</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom:1px solid var(--border);"><td style="padding:10px 16px;"><code>mkdir nombre</code></td><td style="padding:10px 16px;"><code>mkdir nombre</code></td></tr>
+                <tr style="border-bottom:1px solid var(--border);"><td style="padding:10px 16px;"><code>touch archivo.py</code></td><td style="padding:10px 16px;"><code>New-Item archivo.py</code></td></tr>
+                <tr style="border-bottom:1px solid var(--border);"><td style="padding:10px 16px;"><code>python3</code></td><td style="padding:10px 16px;"><code>python</code></td></tr>
+                <tr style="border-bottom:1px solid var(--border);"><td style="padding:10px 16px;"><code>pip3</code></td><td style="padding:10px 16px;"><code>pip</code></td></tr>
+                <tr><td style="padding:10px 16px;"><code>nano archivo.py</code></td><td style="padding:10px 16px;"><code>notepad archivo.py</code> o VS Code</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout tip">
+            <span class="callout-icon">✓</span>
+            <span>Se recomienda usar <strong>Visual Studio Code</strong> como editor. Descárgalo gratis en <a href="https://code.visualstudio.com" target="_blank" style="color:var(--blue)">code.visualstudio.com</a> — tiene integración nativa con Python, Git y terminal integrada.</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+    </div></div></div><!-- /mai-entorno -->
+
+  <!-- ⑤ CREAR PROYECTO -->
+  <div class="main-acc-item" id="mai-proyecto">
+    <button class="main-acc-hdr" onclick="toggleMainAcc('mai-proyecto')">
+      <div class="main-acc-hd">
+        <div class="step-number blue">02</div>
+        <div>
+          <div class="main-acc-title">Crear la Estructura del Proyecto</div>
+          <div class="main-acc-sub">Organizamos el código de forma profesional desde el inicio &nbsp;·&nbsp; ⏱ ~3 min</div>
+        </div>
+      </div>
+      <svg class="main-acc-arrow" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="main-acc-body"><div class="main-acc-inner">
+
+  <section class="step" id="proyecto">
+    <div class="step-header">
+      <div class="step-number blue">02</div>
+      <div class="step-header-text">
+        <h2>Crear la Estructura del Proyecto</h2>
+        <p>Organizamos el código de forma profesional desde el inicio.</p>
+        <span class="step-time">⏱ ~3 minutos</span>
+      </div>
+    </div>
+
+    <p>El proyecto se llama <code>validador-contrasenas</code> — un módulo que verifica si una contraseña cumple con requisitos de seguridad. Simple, pero perfecto para aplicar TDD y auditoría.</p>
+
+    <h3>2.1 — Crear carpetas y archivos</h3>
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-filename"><span class="file-dot blue"></span>Terminal</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copiar
+        </button>
+      </div>
+      <div class="code-body">
+        <pre>mkdir validador-contrasenas
+cd validador-contrasenas
+touch validador.py test_validador.py README.md</pre>
+      </div>
+    </div>
+
+    <p>La estructura quedará así:</p>
+
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="terminal-dot td-r"></div>
+        <div class="terminal-dot td-y"></div>
+        <div class="terminal-dot td-g"></div>
+        <span>validador-contrasenas/</span>
+      </div>
+      <div class="terminal-body">
+        <pre><span class="t-pass">validador-contrasenas/</span>
+├── <span class="t-pass">validador.py</span>         <span class="t-muted"># Código de producción</span>
+├── <span class="t-pass">test_validador.py</span>    <span class="t-muted"># Pruebas (TDD)</span>
+└── <span class="t-pass">README.md</span>            <span class="t-muted"># Documentación</span></pre>
+      </div>
+    </div>
+  </section>
+
+    </div></div></div><!-- /mai-proyecto -->
+
+  <!-- ⑥ TDD EN PRÁCTICA -->
+  <div class="main-acc-item" id="mai-tdd">
+    <button class="main-acc-hdr" onclick="toggleMainAcc('mai-tdd')">
+      <div class="main-acc-hd">
+        <div class="step-number red">03</div>
+        <div>
+          <div class="main-acc-title">TDD en Práctica</div>
+          <div class="main-acc-sub">Red → Green → Refactor: escribimos las pruebas antes que el código &nbsp;·&nbsp; ⏱ ~15 min</div>
+        </div>
+      </div>
+      <svg class="main-acc-arrow" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="main-acc-body"><div class="main-acc-inner">
+
+  <section class="step" id="tdd">
+    <div class="step-header">
+      <div class="step-number red">03</div>
+      <div class="step-header-text">
+        <h2>TDD en Práctica</h2>
+        <p>Red → Green → Refactor: escribimos las pruebas antes que el código.</p>
+        <span class="step-time">⏱ ~15 minutos</span>
+      </div>
+    </div>
+
+    <p>El método TDD (Test-Driven Development) trabaja en ciclos cortos: primero defines qué debe hacer el código mediante una prueba, luego escribes lo mínimo para que funcione, y finalmente mejoras la calidad.</p>
+
+    <div class="tdd-cycle">
+      <div class="tdd-badge tdd-red">🔴 RED — La prueba falla</div>
+      <span class="tdd-arrow">→</span>
+      <div class="tdd-badge tdd-green">🟢 GREEN — El código pasa</div>
+      <span class="tdd-arrow">→</span>
+      <div class="tdd-badge tdd-blue">🔵 REFACTOR — Mejoramos</div>
+    </div>
+
+    <!-- FASE RED -->
+    <div class="substep">
+      <div class="substep-label">
+        <span class="substep-pill pill-red">FASE 1 — RED</span>
+        Escribir las pruebas primero
+      </div>
+
+      <p>Abre el archivo <code>test_validador.py</code> con tu editor de texto y escribe el siguiente código:</p>
+
+      <div class="code-block">
+        <div class="code-header">
+          <span class="code-filename"><span class="file-dot red"></span>test_validador.py</span>
+          <button class="copy-btn" onclick="copyCode(this)">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copiar
+          </button>
+        </div>
+        <div class="code-body">
+          <pre><span class="cm"># test_validador.py - Pruebas del Validador de Contraseñas</span>
+<span class="kw">import</span> pytest
+<span class="kw">from</span> <span class="cls">validador</span> <span class="kw">import</span> <span class="fn">validar_contrasena</span>
+
+
+<span class="cm"># ─── Pruebas de Longitud ────────────────────────────────────────</span>
+<span class="kw">def</span> <span class="fn">test_contrasena_muy_corta_es_invalida</span>():
+    <span class="str">"""Una contraseña de menos de 8 caracteres debe ser rechazada."""</span>
+    <span class="kw">assert</span> <span class="fn">validar_contrasena</span>(<span class="str">"hola"</span>) == <span class="kw">False</span>
+
+<span class="kw">def</span> <span class="fn">test_contrasena_exactamente_8_caracteres</span>():
+    <span class="str">"""Una contraseña de exactamente 8 caracteres sin número es inválida."""</span>
+    <span class="kw">assert</span> <span class="fn">validar_contrasena</span>(<span class="str">"abcdefgh"</span>) == <span class="kw">False</span>
+
+<span class="kw">def</span> <span class="fn">test_contrasena_larga_sin_numero_es_invalida</span>():
+    <span class="str">"""Una contraseña larga pero sin número debe ser rechazada."""</span>
+    <span class="kw">assert</span> <span class="fn">validar_contrasena</span>(<span class="str">"contrasenasinnum"</span>) == <span class="kw">False</span>
+
+
+<span class="cm"># ─── Pruebas de Números ─────────────────────────────────────────</span>
+<span class="kw">def</span> <span class="fn">test_contrasena_con_numero_y_longitud_valida</span>():
+    <span class="str">"""Una contraseña de 8+ caracteres con al menos un número es válida."""</span>
+    <span class="kw">assert</span> <span class="fn">validar_contrasena</span>(<span class="str">"segura12"</span>) == <span class="kw">True</span>
+
+<span class="kw">def</span> <span class="fn">test_contrasena_solo_numeros_es_invalida</span>():
+    <span class="str">"""Una contraseña de solo números es insegura."""</span>
+    <span class="kw">assert</span> <span class="fn">validar_contrasena</span>(<span class="str">"12345678"</span>) == <span class="kw">False</span>
+
+
+<span class="cm"># ─── Prueba de Contraseña Robusta ───────────────────────────────</span>
+<span class="kw">def</span> <span class="fn">test_contrasena_robusta_es_valida</span>():
+    <span class="str">"""Una contraseña larga con letras y números es válida."""</span>
+    <span class="kw">assert</span> <span class="fn">validar_contrasena</span>(<span class="str">"MiClave2024!"</span>) == <span class="kw">True</span></pre>
+        </div>
+      </div>
+
+      <p>Para abrir el archivo con el editor de texto del terminal, también puedes usar:</p>
+
+      <div class="code-block">
+        <div class="code-header">
+          <span class="code-filename"><span class="file-dot blue"></span>Terminal — abrir con nano</span>
+          <button class="copy-btn" onclick="copyCode(this)">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copiar
+          </button>
+        </div>
+        <div class="code-body">
+          <pre>nano test_validador.py</pre>
+        </div>
+      </div>
+
+      <div class="callout info">
+        <span class="callout-icon">ℹ</span>
+        <span>En <code>nano</code>: pega el código, guarda con <strong>Ctrl+O</strong> y luego presiona <strong>Enter</strong>. Sal con <strong>Ctrl+X</strong>.</span>
+      </div>
+
+      <p>Ahora ejecuta las pruebas. Verás que fallan (🔴 rojo) porque <code>validador.py</code> está vacío. ¡Eso es exactamente lo esperado en TDD!</p>
+
+      <div class="code-block">
+        <div class="code-header">
+          <span class="code-filename"><span class="file-dot blue"></span>Terminal</span>
+          <button class="copy-btn" onclick="copyCode(this)">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copiar
+          </button>
+        </div>
+        <div class="code-body">
+          <pre>pytest test_validador.py -v</pre>
+        </div>
+      </div>
+
+      <div class="terminal">
+        <div class="terminal-bar">
+          <div class="terminal-dot td-r"></div><div class="terminal-dot td-y"></div><div class="terminal-dot td-g"></div>
+          <span>Salida esperada (FASE RED)</span>
+        </div>
+        <div class="terminal-body">
+          <pre><span class="t-fail">FAILED</span> test_validador.py::test_contrasena_muy_corta_es_invalida
+<span class="t-fail">FAILED</span> test_validador.py::test_contrasena_exactamente_8_caracteres
+<span class="t-fail">ERROR</span>  ImportError: cannot import name 'validar_contrasena'
+
+<span class="t-muted">─────────────────── 6 failed in 0.12s ───────────────────</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- FASE GREEN -->
+    <div class="substep">
+      <div class="substep-label">
+        <span class="substep-pill pill-green">FASE 2 — GREEN</span>
+        Escribir el código mínimo para pasar las pruebas
+      </div>
+
+      <p>Abre <code>validador.py</code> y escribe la implementación:</p>
+
+      <div class="code-block">
+        <div class="code-header">
+          <span class="code-filename"><span class="file-dot"></span>validador.py</span>
+          <button class="copy-btn" onclick="copyCode(this)">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copiar
+          </button>
+        </div>
+        <div class="code-body">
+          <pre><span class="cm"># validador.py - Módulo de Validación de Contraseñas</span>
+
+
+<span class="kw">def</span> <span class="fn">validar_contrasena</span>(<span class="var">contrasena</span>: <span class="cls">str</span>) -> <span class="cls">bool</span>:
+    <span class="str">"""
+    Valida si una contraseña cumple con los estándares de seguridad.
+
+    Reglas:
+      - Mínimo 8 caracteres de longitud
+      - Debe contener al menos un número
+      - No puede ser solo números
+
+    Args:
+        contrasena: La cadena de texto a validar.
+
+    Returns:
+        True si la contraseña es válida, False en caso contrario.
+    """</span>
+    <span class="cm"># Regla 1: longitud mínima</span>
+    <span class="kw">if</span> <span class="fn">len</span>(<span class="var">contrasena</span>) < <span class="num">8</span>:
+        <span class="kw">return False</span>
+
+    <span class="cm"># Regla 2: debe contener al menos un número</span>
+    <span class="kw">if not</span> <span class="fn">any</span>(<span class="var">c</span>.<span class="fn">isdigit</span>() <span class="kw">for</span> <span class="var">c</span> <span class="kw">in</span> <span class="var">contrasena</span>):
+        <span class="kw">return False</span>
+
+    <span class="cm"># Regla 3: no puede ser solo números</span>
+    <span class="kw">if</span> <span class="var">contrasena</span>.<span class="fn">isdigit</span>():
+        <span class="kw">return False</span>
+
+    <span class="kw">return True</span></pre>
+        </div>
+      </div>
+
+      <p>Ejecuta las pruebas nuevamente:</p>
+
+      <div class="code-block">
+        <div class="code-header">
+          <span class="code-filename"><span class="file-dot blue"></span>Terminal</span>
+          <button class="copy-btn" onclick="copyCode(this)">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copiar
+          </button>
+        </div>
+        <div class="code-body">
+          <pre>pytest test_validador.py -v</pre>
+        </div>
+      </div>
+
+      <div class="terminal">
+        <div class="terminal-bar">
+          <div class="terminal-dot td-r"></div><div class="terminal-dot td-y"></div><div class="terminal-dot td-g"></div>
+          <span>Salida esperada (FASE GREEN)</span>
+        </div>
+        <div class="terminal-body">
+          <pre><span class="t-pass">PASSED</span> test_validador.py::test_contrasena_muy_corta_es_invalida
+<span class="t-pass">PASSED</span> test_validador.py::test_contrasena_exactamente_8_caracteres
+<span class="t-pass">PASSED</span> test_validador.py::test_contrasena_larga_sin_numero_es_invalida
+<span class="t-pass">PASSED</span> test_validador.py::test_contrasena_con_numero_y_longitud_valida
+<span class="t-pass">PASSED</span> test_validador.py::test_contrasena_solo_numeros_es_invalida
+<span class="t-pass">PASSED</span> test_validador.py::test_contrasena_robusta_es_valida
+
+<span class="t-pass">─────────────── 6 passed in 0.08s ───────────────</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- COBERTURA -->
+    <div class="substep">
+      <div class="substep-label">
+        <span class="substep-pill pill-blue">EXTRA</span>
+        Medir cobertura de código
+      </div>
+
+      <p>La cobertura indica qué porcentaje de tu código está siendo evaluado por las pruebas. En la industria se exige mínimo 80%.</p>
+
+      <div class="code-block">
+        <div class="code-header">
+          <span class="code-filename"><span class="file-dot blue"></span>Terminal</span>
+          <button class="copy-btn" onclick="copyCode(this)">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copiar
+          </button>
+        </div>
+        <div class="code-body">
+          <pre>pytest test_validador.py -v --cov=validador --cov-report=term-missing</pre>
+        </div>
+      </div>
+
+      <div class="terminal">
+        <div class="terminal-bar">
+          <div class="terminal-dot td-r"></div><div class="terminal-dot td-y"></div><div class="terminal-dot td-g"></div>
+          <span>Reporte de cobertura</span>
+        </div>
+        <div class="terminal-body">
+          <pre><span class="t-muted">---------- coverage: platform linux ----------</span>
+<span class="t-muted">Name              Stmts   Miss  Cover   Missing</span>
+<span class="t-muted">-----------------------------------------------</span>
+<span class="t-pass">validador.py         10      0   100%</span>
+<span class="t-muted">-----------------------------------------------</span>
+<span class="t-pass">TOTAL                10      0   100%</span>
+
+<span class="t-pass">6 passed in 0.14s</span></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    </div></div></div><!-- /mai-tdd -->
+
+  <!-- ⑦ CONTROL DE VERSIONES GitLab -->
+  <div class="main-acc-item" id="mai-git">
+    <button class="main-acc-hdr" onclick="toggleMainAcc('mai-git')">
+      <div class="main-acc-hd">
+        <div class="step-number amber">04</div>
+        <div>
+          <div class="main-acc-title">Control de Versiones con GitLab</div>
+          <div class="main-acc-sub">Subimos el proyecto a GitLab e integramos CI/CD &nbsp;·&nbsp; ⏱ ~7 min</div>
+        </div>
+      </div>
+      <svg class="main-acc-arrow" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="main-acc-body"><div class="main-acc-inner">
+
+  <section class="step" id="git">
+    <div class="step-header">
+      <div class="step-number amber">04</div>
+      <div class="step-header-text">
+        <h2>Control de Versiones con GitLab</h2>
+        <p>Subimos el proyecto a GitLab — integración nativa con SonarCloud y CI/CD robusto.</p>
+        <span class="step-time">⏱ ~7 minutos</span>
+      </div>
+    </div>
+
+    <div class="callout info">
+      <span class="callout-icon">ℹ</span>
+      <span><strong>GitLab</strong> ofrece integración nativa con SonarCloud a través de su sistema de CI/CD (<code>.gitlab-ci.yml</code>): el pipeline se define en un archivo de texto, sin plugins externos, y el token de SonarCloud se gestiona directamente como variable protegida del proyecto.</span>
+    </div>
+
+    <div class="callout warn">
+      <span class="callout-icon">!</span>
+      <span>Para este paso necesitas una cuenta en <strong>GitLab</strong>. Si no tienes, créala gratis en <a href="https://gitlab.com/users/sign_up" target="_blank" style="color:var(--accent3)">gitlab.com/users/sign_up</a> antes de continuar.</span>
+    </div>
+
+    <h3>4.1 — Configurar identidad de Git</h3>
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-filename"><span class="file-dot blue"></span>Terminal — reemplaza los datos con los tuyos</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copiar
+        </button>
+      </div>
+      <div class="code-body">
+        <pre>git config --global user.name "Tu Nombre"
+git config --global user.email "tu@email.com"</pre>
+      </div>
+    </div>
+
+    <h3>4.2 — Inicializar el repositorio local</h3>
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-filename"><span class="file-dot blue"></span>Terminal</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copiar
+        </button>
+      </div>
+      <div class="code-body">
+        <pre>git init
+git add .
+git commit -m "feat: implementar validador de contraseñas con TDD"</pre>
+      </div>
+    </div>
+
+    <h3>4.3 — Crear repositorio en GitLab</h3>
+    <p>Sigue estos pasos en la interfaz web de GitLab:</p>
+    <ol style="margin-left: 1.5rem; margin-bottom: 1rem; color: var(--muted); font-size: 15px; line-height: 2.4;">
+      <li>Inicia sesión en <a href="https://gitlab.com" target="_blank" style="color:var(--blue)">gitlab.com</a></li>
+      <li>Haz clic en el botón <strong style="color:var(--text)">+ New project</strong> (esquina superior derecha)</li>
+      <li>Selecciona <strong style="color:var(--text)">Create blank project</strong></li>
+      <li>Nombra el proyecto: <code>validador-contrasenas</code></li>
+      <li>Asegúrate de que la visibilidad sea <strong style="color:var(--text)">Public</strong> (necesario para SonarCloud gratuito)</li>
+      <li><strong style="color:var(--accent3)">Desactiva</strong> la casilla "Initialize repository with a README" (ya tienes un repo local)</li>
+      <li>Haz clic en <strong style="color:var(--text)">Create project</strong></li>
+    </ol>
+
+    <h3>4.4 — Conectar y subir el repositorio local</h3>
+    <p>GitLab mostrará las instrucciones, pero estos son los comandos exactos (reemplaza <code>TU_USUARIO</code>):</p>
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-filename"><span class="file-dot blue"></span>Terminal — reemplaza TU_USUARIO con tu usuario de GitLab</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copiar
+        </button>
+      </div>
+      <div class="code-body">
+        <pre>git branch -M main
+git remote add origin https://gitlab.com/TU_USUARIO/validador-contrasenas.git
+git push -u origin main</pre>
+      </div>
+    </div>
+
+    <div class="callout info">
+      <span class="callout-icon">ℹ</span>
+      <span>GitLab pedirá autenticación. Usa tu nombre de usuario y un <strong>Personal Access Token</strong> (no tu contraseña). Créalo en: <strong>GitLab → Avatar → Edit profile → Access Tokens → Add new token</strong>. Selecciona el scope <code>write_repository</code>.</span>
+    </div>
+
+    <h3>4.5 — Crear el archivo .gitignore</h3>
+    <p>Para excluir archivos innecesarios del repositorio:</p>
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-filename"><span class="file-dot orange"></span>.gitignore</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copiar
+        </button>
+      </div>
+      <div class="code-body">
+        <pre>__pycache__/
+*.pyc
+*.pyo
+.coverage
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.sonar/</pre>
+      </div>
+    </div>
+
+    <div class="callout tip">
+      <span class="callout-icon">✓</span>
+      <span>Después de crear el <code>.gitignore</code>, ejecuta <code>git add .gitignore && git commit -m "chore: agregar gitignore" && git push</code> para incluirlo en el repositorio.</span>
+    </div>
+  </section>
+
+    </div></div></div><!-- /mai-git -->
+
+  <!-- ⑧ SONARCLOUD -->
+  <div class="main-acc-item" id="mai-sonar">
+    <button class="main-acc-hdr" onclick="toggleMainAcc('mai-sonar')">
+      <div class="main-acc-hd">
+        <div class="step-number green">05</div>
+        <div>
+          <div class="main-acc-title">Análisis con SonarQube Cloud</div>
+          <div class="main-acc-sub">Conectamos GitLab a SonarCloud para auditoría automática en cada commit &nbsp;·&nbsp; ⏱ ~10 min</div>
+        </div>
+      </div>
+      <svg class="main-acc-arrow" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="main-acc-body"><div class="main-acc-inner">
+
+  <section class="step" id="sonar">
+    <div class="step-header">
+      <div class="step-number green">05</div>
+      <div class="step-header-text">
+        <h2>Análisis con SonarQube Cloud</h2>
+        <p>Conectamos GitLab a SonarCloud para auditoría automática en cada commit.</p>
+        <span class="step-time">⏱ ~10 minutos</span>
+      </div>
+    </div>
+
+    <p>SonarQube Cloud (<strong>SonarCloud</strong>) es gratuito para proyectos públicos. Analiza tu código automáticamente cada vez que haces un <code>git push</code>. La integración con GitLab es nativa y no requiere plugins adicionales.</p>
+
+    <div class="grid-2">
+      <div class="info-card">
+        <h4 style="color: var(--red)">🐛 Detecta Bugs</h4>
+        <p>Encuentra errores lógicos antes de que lleguen a producción.</p>
+      </div>
+      <div class="info-card">
+        <h4 style="color: var(--accent3)">🔒 Detecta Vulnerabilidades</h4>
+        <p>Identifica problemas de seguridad en el código.</p>
+      </div>
+      <div class="info-card">
+        <h4 style="color: var(--accent)">✨ Code Smells</h4>
+        <p>Señala código difícil de mantener o con alta complejidad.</p>
+      </div>
+      <div class="info-card">
+        <h4 style="color: var(--blue)">📊 Cobertura</h4>
+        <p>Muestra qué porcentaje del código tiene pruebas.</p>
+      </div>
+    </div>
+
+    <h3>5.1 — Crear cuenta en SonarCloud</h3>
+    <p>Ve a <a href="https://sonarcloud.io" target="_blank" style="color: var(--blue)">sonarcloud.io</a> y haz clic en <strong>"Log in with GitLab"</strong>. Autoriza la aplicación para que SonarCloud pueda leer tus repositorios de GitLab.</p>
+
+    <h3>5.2 — Importar el repositorio de GitLab</h3>
+    <p>En el dashboard de SonarCloud:</p>
+    <ol style="margin-left: 1.5rem; margin-bottom: 1rem; color: var(--muted); font-size: 15px; line-height: 2.4;">
+      <li>Haz clic en <strong style="color: var(--text)">+ Analyze new project</strong></li>
+      <li>Selecciona <strong style="color: var(--text)">GitLab</strong> como proveedor</li>
+      <li>Selecciona tu organización o usuario de GitLab</li>
+      <li>Busca y selecciona <code>validador-contrasenas</code></li>
+      <li>Haz clic en <strong style="color: var(--text)">Set Up</strong></li>
+      <li>Cuando pregunte por el método de análisis, selecciona <strong style="color: var(--text)">With GitLab CI</strong></li>
+    </ol>
+
+    <div class="callout info">
+      <span class="callout-icon">ℹ</span>
+      <span>SonarCloud generará automáticamente tu <strong>Project Key</strong> y <strong>Organization Key</strong> — toma nota de estos valores, los necesitarás en los archivos de configuración.</span>
+    </div>
+
+    <h3>5.3 — Crear el archivo de configuración</h3>
+    <p>Crea el archivo <code>sonar-project.properties</code> en la raíz del proyecto:</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-filename"><span class="file-dot orange"></span>sonar-project.properties — reemplaza los valores marcados</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copiar
+        </button>
+      </div>
+      <div class="code-body">
+        <pre><span class="cm"># Configuración de SonarCloud</span>
+<span class="dec">sonar.projectKey</span>=TU_USUARIO_validador-contrasenas
+<span class="dec">sonar.organization</span>=TU_USUARIO
+<span class="dec">sonar.projectName</span>=Validador de Contraseñas
+<span class="dec">sonar.projectVersion</span>=1.0
+
+<span class="cm"># Archivos a analizar</span>
+<span class="dec">sonar.sources</span>=.
+<span class="dec">sonar.language</span>=py
+
+<span class="cm"># Cobertura (generada por pytest)</span>
+<span class="dec">sonar.python.coverage.reportPaths</span>=coverage.xml
+
+<span class="cm"># Excluir archivos de pruebas del análisis principal</span>
+<span class="dec">sonar.exclusions</span>=**/__pycache__/**,**/*.pyc</pre>
+      </div>
+    </div>
+
+    <h3>5.4 — Generar reporte de cobertura en XML</h3>
+    <p>SonarCloud necesita el reporte en formato XML para leer la cobertura:</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-filename"><span class="file-dot blue"></span>Terminal</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copiar
+        </button>
+      </div>
+      <div class="code-body">
+        <pre>pytest test_validador.py --cov=validador --cov-report=xml</pre>
+      </div>
+    </div>
+
+    <h3>5.5 — Agregar el SONAR_TOKEN como variable de GitLab</h3>
+    <ol style="margin-left: 1.5rem; color: var(--muted); font-size: 15px; line-height: 2.4;">
+      <li>En SonarCloud → <strong style="color: var(--text)">My Account → Security</strong> → genera un token y cópialo</li>
+      <li>En GitLab → entra a tu repositorio <code>validador-contrasenas</code></li>
+      <li>Ve a <strong style="color: var(--text)">Settings → CI/CD → Variables</strong></li>
+      <li>Haz clic en <strong style="color: var(--text)">Add variable</strong></li>
+      <li>En <strong>Key</strong> escribe exactamente: <code>SONAR_TOKEN</code></li>
+      <li>En <strong>Value</strong> pega el token generado en SonarCloud</li>
+      <li>Marca <strong style="color: var(--text)">Masked</strong> para proteger el token en los logs</li>
+      <li>Haz clic en <strong style="color: var(--text)">Add variable</strong></li>
+    </ol>
+
+    <h3>5.6 — Crear el pipeline de GitLab CI</h3>
+    <p>Este archivo configura el pipeline que ejecuta pruebas y análisis SonarCloud automáticamente con cada <code>git push</code>:</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-filename"><span class="file-dot orange"></span>.gitlab-ci.yml — en la raíz del proyecto</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copiar
+        </button>
+      </div>
+      <div class="code-body">
+        <pre><span class="dec">image:</span> <span class="str">python:3.11</span>
+
+<span class="dec">stages:</span>
+  - <span class="str">test</span>
+  - <span class="str">quality</span>
+
+<span class="dec">variables:</span>
+  <span class="dec">SONAR_HOST_URL:</span> <span class="str">"https://sonarcloud.io"</span>
+
+<span class="dec">test:</span>
+  <span class="dec">stage:</span> <span class="str">test</span>
+  <span class="dec">before_script:</span>
+    - <span class="str">pip install pytest pytest-cov</span>
+  <span class="dec">script:</span>
+    - <span class="str">pytest test_validador.py --cov=validador --cov-report=xml --cov-report=term</span>
+  <span class="dec">artifacts:</span>
+    <span class="dec">paths:</span>
+      - <span class="str">coverage.xml</span>
+    <span class="dec">expire_in:</span> <span class="str">1 hour</span>
+
+<span class="dec">sonarcloud:</span>
+  <span class="dec">stage:</span> <span class="str">quality</span>
+  <span class="dec">image:</span>
+    <span class="dec">name:</span> <span class="str">sonarsource/sonar-scanner-cli:latest</span>
+    <span class="dec">entrypoint:</span> [<span class="str">""</span>]
+  <span class="dec">variables:</span>
+    <span class="dec">SONAR_USER_HOME:</span> <span class="str">"${CI_PROJECT_DIR}/.sonar"</span>
+    <span class="dec">GIT_DEPTH:</span> <span class="str">"0"</span>
+  <span class="dec">script:</span>
+    - <span class="str">sonar-scanner -Dsonar.qualitygate.wait=true</span>
+  <span class="dec">dependencies:</span>
+    - <span class="str">test</span>
+  <span class="dec">only:</span>
+    - <span class="str">main</span></pre>
+      </div>
+    </div>
+
+    <h3>5.7 — Subir todos los cambios</h3>
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-filename"><span class="file-dot blue"></span>Terminal</span>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copiar
+        </button>
+      </div>
+      <div class="code-body">
+        <pre>git add sonar-project.properties .gitlab-ci.yml
+git commit -m "ci: agregar pipeline GitLab CI con análisis SonarCloud"
+git push</pre>
+      </div>
+    </div>
+
+    <div class="callout tip">
+      <span class="callout-icon">✓</span>
+      <span>Con el <code>git push</code>, GitLab ejecutará automáticamente el pipeline: primero correrá las pruebas, luego enviará el reporte a SonarCloud. En <strong>GitLab → CI/CD → Pipelines</strong> podrás ver el progreso en tiempo real. En 1–3 minutos verás los resultados en el dashboard de SonarCloud.</span>
+    </div>
+  </section>
+
+    </div></div></div><!-- /mai-sonar -->
+
+  <!-- ⑨ VER RESULTADOS -->
+  <div class="main-acc-item" id="mai-resultados">
+    <button class="main-acc-hdr" onclick="toggleMainAcc('mai-resultados')">
+      <div class="main-acc-hd">
+        <div class="step-number green">✓</div>
+        <div>
+          <div class="main-acc-title">Ver los Resultados en SonarCloud</div>
+          <div class="main-acc-sub">Revisamos el dashboard de auditoría técnica generado automáticamente &nbsp;·&nbsp; ⏱ ~5 min</div>
+        </div>
+      </div>
+      <svg class="main-acc-arrow" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="main-acc-body"><div class="main-acc-inner">
+
+  <section class="step" id="resultados">
+    <div class="step-header">
+      <div class="step-number green">✓</div>
+      <div class="step-header-text">
+        <h2>Ver los Resultados en SonarCloud</h2>
+        <p>Revisamos el dashboard de auditoría técnica generado automáticamente.</p>
+        <span class="step-time">⏱ ~5 minutos</span>
+      </div>
+    </div>
+
+    <p>Ve a <a href="https://sonarcloud.io" target="_blank" style="color: var(--blue)">sonarcloud.io</a> y abre tu proyecto. Verás un dashboard como este:</p>
+
+    <div class="grid-2">
+      <div class="info-card" style="border-color: rgba(0,229,160,0.2);">
+        <h4 style="color: var(--accent)">Quality Gate: Passed ✓</h4>
+        <p>El proyecto cumple los estándares mínimos de calidad para pasar a producción.</p>
+      </div>
+      <div class="info-card" style="border-color: rgba(0,151,255,0.2);">
+        <h4 style="color: var(--blue)">Coverage: 100%</h4>
+        <p>Todo el código de producción está cubierto por pruebas automatizadas.</p>
+      </div>
+      <div class="info-card">
+        <h4 style="color: var(--accent)">0 Bugs · 0 Vulnerabilidades</h4>
+        <p>El análisis estático no encontró errores ni problemas de seguridad.</p>
+      </div>
+      <div class="info-card">
+        <h4 style="color: var(--accent3)">Código Limpio y Mantenible</h4>
+        <p>Sin code smells — el código es legible y fácil de modificar a futuro.</p>
+      </div>
+    </div>
+
+    <div class="callout tip">
+      <span class="callout-icon">★</span>
+      <span><strong>Punto clave del webinar:</strong> Cada vez que hagas <code>git push</code>, este pipeline de auditoría ocurre automáticamente. El TDD garantiza calidad desde el código; GitLab CI y SonarCloud garantizan que esa calidad se mantenga en el tiempo y sea visible para todo el equipo.</span>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <div class="final-cta">
+    <h2>¡Laboratorio Completado! 🎉</h2>
+    <p>Implementaste TDD, control de versiones con GitLab y auditoría automática de calidad — como lo hacen los equipos de ingeniería en la industria.</p>
+    <div class="cta-links">
+      <a href="https://sonarcloud.io" target="_blank" class="cta-link primary">Ver Dashboard SonarCloud</a>
+      <a href="https://docs.pytest.org" target="_blank" class="cta-link secondary">Documentación pytest →</a>
+      <a href="https://docs.gitlab.com/ee/ci/" target="_blank" class="cta-link secondary">Docs GitLab CI →</a>
+      <a href="https://docs.sonarsource.com/sonarcloud/" target="_blank" class="cta-link secondary">Docs SonarCloud →</a>
+    </div>
+  </div>
+
+    </div></div></div><!-- /mai-resultados -->
+
+</div><!-- /main-accordion -->
+</main>
+
+<script src="assets/js/accordion.js" defer></script>
+<script src="assets/js/ui.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+/* ============================================================
+   ACCORDION — Sub-accordion (environment) + Main nav accordion
+   ============================================================ */
+
+/* === SUB-ACCORDION (entorno: nube / local) === */
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 2.5rem;
+}
+
+.acc-item {
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.acc-item.open {
+  border-color: rgba(0,151,255,0.35);
+}
+
+.acc-header {
+  width: 100%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 1.1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: left;
+  transition: background 0.15s;
+}
+
+.acc-header:hover {
+  background: rgba(255,255,255,0.03);
+}
+
+.acc-arrow {
+  color: var(--muted);
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.acc-item.open .acc-arrow {
+  transform: rotate(180deg);
+  color: var(--blue);
+}
+
+.acc-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+  padding: 0 1.5rem;
+}
+
+.acc-item.open .acc-body {
+  max-height: 3000px;
+  padding: 0 1.5rem 1.5rem;
+}
+
+/* === MAIN NAVIGATION ACCORDION === */
+.main-accordion {
+  display: flex;
+  flex-direction: column;
+}
+
+.main-acc-item {
+  border-bottom: 1px solid var(--border);
+}
+
+.main-acc-item:first-child {
+  border-top: 1px solid var(--border);
+}
+
+.main-acc-hdr {
+  width: 100%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 1.1rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: left;
+  transition: opacity 0.2s;
+}
+
+.main-acc-hdr:hover { opacity: 0.78; }
+
+.main-acc-hd {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex: 1;
+}
+
+.main-acc-title {
+  font-family: var(--font-head);
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.3;
+  margin-bottom: 3px;
+}
+
+.main-acc-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.main-acc-arrow {
+  flex-shrink: 0;
+  color: var(--muted);
+  transition: transform 0.3s ease;
+}
+
+.main-acc-item.open .main-acc-arrow {
+  transform: rotate(180deg);
+  color: var(--accent);
+}
+
+.main-acc-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease;
+}
+
+.main-acc-item.open .main-acc-body {
+  max-height: 20000px;
+}
+
+.main-acc-inner {
+  padding-top: 0.25rem;
+  padding-bottom: 2.5rem;
+}
+
+/* Ocultar step-header original (la info ya está en el botón del acordeón) */
+.main-acc-inner .step-header { display: none; }
+
+/* El hero dentro del acordeón no necesita borde inferior extra */
+.main-acc-inner .hero {
+  margin-bottom: 0;
+  padding-bottom: 1.5rem;
+  border-bottom: none;
+}
+
+/* Los steps dentro del acordeón no necesitan margen inferior */
+.main-acc-inner .step { margin-bottom: 0; }
